@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JogosLegais | Consultoria Expressa de Dados & IA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para gráficos interativos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            accent: '#10b981',
+                            dark: '#0f172a',
+                            card: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .slide-section {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header / Barra de Navegação dos Slides -->
+    <header class="sticky top-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="gamepad-2" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        JogosLegais <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">BI & Analytics</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Projeto Integrador • Consultoria Expressa de Dados & IA</p>
+                </div>
+            </div>
+
+            <!-- Navegação entre os 4 Slides Executivos -->
+            <nav class="flex items-center gap-1 sm:gap-2 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 w-full sm:w-auto overflow-x-auto" id="slideNav">
+                <button onclick="goToSlide(0)" class="nav-btn active flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow">
+                    <span class="opacity-75">01.</span> Contexto
+                </button>
+                <button onclick="goToSlide(1)" class="nav-btn flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <span class="opacity-75">02.</span> KPIs Gerais
+                </button>
+                <button onclick="goToSlide(2)" class="nav-btn flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <span class="opacity-75">03.</span> Categorias
+                </button>
+                <button onclick="goToSlide(3)" class="nav-btn flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                    <span class="opacity-75">04.</span> Plano de Ação
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal (Slides) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-8">
+
+        <!-- SLIDE 1: CONTEXTO DA EMPRESA & AUDITORIA -->
+        <section id="slide-0" class="slide-section space-y-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-4">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Base Auditada • 100% Conformidade LGPD
+                </div>
+                
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+                    Diagnóstico Comercial & Padronização de Dados — <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">JogosLegais</span>
+                </h2>
+                
+                <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
+                    A <strong>JogosLegais</strong> atua no varejo especializado de hardware, periféricos, consoles e jogos. Após higienizar exportações inconsistentes do sistema legado, estruturamos uma planilha 100% automatizada no Excel para auditar vendas, comissionamento e metas da equipe comercial.
+                </p>
+
+                <!-- Pilares do Projeto -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-5">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-3">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-white font-semibold text-base mb-1">1. Higienização & ETL</h3>
+                        <p class="text-slate-400 text-sm">Padronização de <strong>100 registros</strong> brutos com <code>MAIÚSCULA</code>, <code>MINÚSCULA</code> e <code>CONCAT</code>, gerando IDs únicos (<code>NOME SOBRENOME - SETOR</code>) e e-mails <code>@jogoslegais.com.br</code>.</p>
+                    </div>
+
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-5">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-3">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-white font-semibold text-base mb-1">2. Regras de Negócio ($)</h3>
+                        <p class="text-slate-400 text-sm">Automação com trava absoluta (<code>$</code>) para classificar a <strong>Meta de R$ 1.500,00</strong> (<em>Acima</em>, <em>Na Meta</em> ou <em>Abaixo</em>) e aplicar <strong>14% de comissão</strong> aos elegíveis.</p>
+                    </div>
+
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-5">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-white font-semibold text-base mb-1">3. Painel Executivo</h3>
+                        <p class="text-slate-400 text-sm">Consolidação gerencial com <code>SOMA</code>, <code>MÉDIA</code> e <code>CONT.SE</code> para auditar desempenho por categoria e orientar planos de ação.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo Rápido de Escopo -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="glass-card rounded-xl p-4 text-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Registros Auditados</span>
+                    <p class="text-2xl font-bold text-white mt-1">100 Vendas</p>
+                </div>
+                <div class="glass-card rounded-xl p-4 text-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Unidades Vendidas</span>
+                    <p class="text-2xl font-bold text-indigo-400 mt-1">356 Itens</p>
+                </div>
+                <div class="glass-card rounded-xl p-4 text-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Meta por Venda</span>
+                    <p class="text-2xl font-bold text-cyan-400 mt-1">R$ 1.500,00</p>
+                </div>
+                <div class="glass-card rounded-xl p-4 text-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-wider">Taxa de Comissão</span>
+                    <p class="text-2xl font-bold text-emerald-400 mt-1">14,0% s/ Meta</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: INDICADORES DE DESEMPENHO (KPIs EXATOS DA PLANILHA) -->
+        <section id="slide-1" class="slide-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Auditoria Financeira</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Indicadores Gerais da Operação (KPIs)</h2>
+                </div>
+                <span class="text-xs text-slate-400 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+                    Fidelidade 100% aos cálculos da planilha Excel
+                </span>
+            </div>
+
+            <!-- Cards Principais (Dados em Destaque) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Faturamento Total -->
+                <div class="glass-card rounded-2xl p-5 border-l-4 border-l-indigo-500">
+                    <div class="flex items-center justify-between text-slate-400 mb-2">
+                        <span class="text-xs font-medium uppercase">Faturamento Total</span>
+                        <i data-lucide="dollar-sign" class="w-4 h-4 text-indigo-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">R$ 223.694,30</div>
+                    <p class="text-xs text-slate-400 mt-2">Função <code>=SOMA()</code> sobre 100 transações</p>
+                </div>
+
+                <!-- Ticket Médio -->
+                <div class="glass-card rounded-2xl p-5 border-l-4 border-l-cyan-500">
+                    <div class="flex items-center justify-between text-slate-400 mb-2">
+                        <span class="text-xs font-medium uppercase">Ticket Médio</span>
+                        <i data-lucide="trending-up" class="w-4 h-4 text-cyan-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">R$ 2.236,94</div>
+                    <p class="text-xs text-emerald-400 mt-2 flex items-center gap-1">
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> +49,1% acima da meta de R$ 1.500
+                    </p>
+                </div>
+
+                <!-- Elegíveis à Comissão (Acima + Na Meta) -->
+                <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-500">
+                    <div class="flex items-center justify-between text-slate-400 mb-2">
+                        <span class="text-xs font-medium uppercase">Atingiram a Meta</span>
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">51 Vendas</div>
+                    <p class="text-xs text-slate-400 mt-2"><strong>47</strong> Acima da Meta + <strong>4</strong> Na Meta (51%)</p>
+                </div>
+
+                <!-- Abaixo da Meta -->
+                <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500">
+                    <div class="flex items-center justify-between text-slate-400 mb-2">
+                        <span class="text-xs font-medium uppercase">Abaixo da Meta</span>
+                        <i data-lucide="x-circle" class="w-4 h-4 text-rose-400"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-rose-400">49 Vendas</div>
+                    <p class="text-xs text-slate-400 mt-2"><code>=CONT.SE()</code> • 49% sem comissão</p>
+                </div>
+            </div>
+
+            <!-- Linha Secundária: Gráficos de Meta e Comissionamento -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Gráfico Rosca: Status da Meta -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-1">Status da Meta (R$ 1.500,00)</h3>
+                        <p class="text-xs text-slate-400 mb-4">Distribuição exata das 100 vendas auditadas</p>
+                    </div>
+                    <div class="relative h-56 w-full flex items-center justify-center">
+                        <canvas id="metaChart"></canvas>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between text-xs text-slate-300">
+                        <span>Total Comissões (14%):</span>
+                        <span class="font-bold text-emerald-400">R$ 23.639,49</span>
+                    </div>
+                </div>
+
+                <!-- Destaques de Top Performers (Extraídos da Planilha) -->
+                <div class="glass-card rounded-2xl p-6 lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-white">Top 5 Maiores Vendas Registradas</h3>
+                                <p class="text-xs text-slate-400">Pedidos com maior impacto no faturamento e comissão (14%)</p>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 font-medium">Líderes</span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                                        <th class="py-2.5 px-3">Identificação (Higienizada)</th>
+                                        <th class="py-2.5 px-3">Categoria</th>
+                                        <th class="py-2.5 px-3 text-right">Valor Total</th>
+                                        <th class="py-2.5 px-3 text-right">Comissão (14%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/60 text-xs sm:text-sm">
+                                    <tr class="hover:bg-slate-800/40">
+                                        <td class="py-2.5 px-3 font-medium text-white">GUSTAVO MOREIRA</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs">HARDWARE</span></td>
+                                        <td class="py-2.5 px-3 text-right font-semibold text-white">R$ 5.798,00</td>
+                                        <td class="py-2.5 px-3 text-right text-emerald-400 font-medium">R$ 811,72</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/40">
+                                        <td class="py-2.5 px-3 font-medium text-white">EMERSON BRUM</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs">CONSOLES</span></td>
+                                        <td class="py-2.5 px-3 text-right font-semibold text-white">R$ 5.380,00</td>
+                                        <td class="py-2.5 px-3 text-right text-emerald-400 font-medium">R$ 753,20</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/40">
+                                        <td class="py-2.5 px-3 font-medium text-white">PEDRO CUNHA</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs">CONSOLES</span></td>
+                                        <td class="py-2.5 px-3 text-right font-semibold text-white">R$ 5.198,00</td>
+                                        <td class="py-2.5 px-3 text-right text-emerald-400 font-medium">R$ 727,72</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/40">
+                                        <td class="py-2.5 px-3 font-medium text-white">LUCAS PEREIRA</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs">CONSOLES</span></td>
+                                        <td class="py-2.5 px-3 text-right font-semibold text-white">R$ 4.998,00</td>
+                                        <td class="py-2.5 px-3 text-right text-emerald-400 font-medium">R$ 699,72</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/40">
+                                        <td class="py-2.5 px-3 font-medium text-white">SERGIO GALVAO</td>
+                                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-xs">CONSOLES</span></td>
+                                        <td class="py-2.5 px-3 text-right font-semibold text-white">R$ 4.900,00</td>
+                                        <td class="py-2.5 px-3 text-right text-emerald-400 font-medium">R$ 686,00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-3">
+                        * Insight: As vendas de alto valor em <strong>Hardware</strong> e <strong>Consoles</strong> concentram 95,3% de todas as comissões pagas (R$ 22.536,36).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: ANÁLISE POR CATEGORIA (CONT.SE & RECEITA) -->
+        <section id="slide-2" class="slide-section hidden space-y-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Raio-X do Mix de Produtos</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Desempenho por Categoria & Volume (CONT.SE)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Gráfico de Barras: Faturamento por Categoria -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-1">Faturamento Total por Categoria (R$)</h3>
+                    <p class="text-xs text-slate-400 mb-4">Concentração de receita entre os 4 setores da JogosLegais</p>
+                    <div class="relative h-64 w-full">
+                        <canvas id="revenueCategoryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Barras: Taxa de Atingimento da Meta por Categoria -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-1">Status da Meta por Setor (Meta = R$ 1.500,00)</h3>
+                    <p class="text-xs text-slate-400 mb-4">Comparativo de vendas Acima, Na Meta e Abaixo da Meta</p>
+                    <div class="relative h-64 w-full">
+                        <canvas id="metaCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards Detalhados das 4 Categorias (Contagens exatas via CONT.SE) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-xl p-4 border-t-2 border-t-indigo-500">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-white text-sm">CONSOLES</span>
+                        <span class="text-xs bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded">23 Registros</span>
+                    </div>
+                    <p class="text-xl font-extrabold text-white">R$ 94.287,00</p>
+                    <p class="text-xs text-slate-400 mt-1">Ticket Médio: <strong class="text-slate-200">R$ 4.099,43</strong></p>
+                    <div class="mt-2 text-xs text-emerald-400 font-medium">✓ 100% Bateram Meta (22 Acima + 1 Na Meta)</div>
+                </div>
+
+                <div class="glass-card rounded-xl p-4 border-t-2 border-t-cyan-500">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-white text-sm">HARDWARE</span>
+                        <span class="text-xs bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded">29 Registros</span>
+                    </div>
+                    <p class="text-xl font-extrabold text-white">R$ 71.762,50</p>
+                    <p class="text-xs text-slate-400 mt-1">Ticket Médio: <strong class="text-slate-200">R$ 2.474,57</strong></p>
+                    <div class="mt-2 text-xs text-emerald-400 font-medium">✓ 86,2% Bateram Meta (23 Acima + 2 Na Meta)</div>
+                </div>
+
+                <div class="glass-card rounded-xl p-4 border-t-2 border-t-rose-500">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-white text-sm">PERIFÉRICOS</span>
+                        <span class="text-xs bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded">26 Registros</span>
+                    </div>
+                    <p class="text-xl font-extrabold text-white">R$ 30.195,90</p>
+                    <p class="text-xs text-slate-400 mt-1">Ticket Médio: <strong class="text-slate-200">R$ 1.161,38</strong></p>
+                    <div class="mt-2 text-xs text-amber-400 font-medium">! 7,7% Bateram Meta (1 Acima + 1 Na Meta)</div>
+                </div>
+
+                <div class="glass-card rounded-xl p-4 border-t-2 border-t-amber-500">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-bold text-white text-sm">JOGOS</span>
+                        <span class="text-xs bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">22 Registros</span>
+                    </div>
+                    <p class="text-xl font-extrabold text-white">R$ 27.448,90</p>
+                    <p class="text-xs text-slate-400 mt-1">Ticket Médio: <strong class="text-slate-200">R$ 1.247,68</strong></p>
+                    <div class="mt-2 text-xs text-rose-400 font-medium">✕ 4,5% Bateram Meta (1 Acima / 21 Abaixo)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: PLANO DE AÇÃO ESTRATÉGICO -->
+        <section id="slide-3" class="slide-section hidden space-y-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Consultoria Estratégica</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Plano de Ação para Reverter Resultados Abaixo da Meta</h2>
+                <p class="text-slate-400 text-sm mt-1">Foco nos 49 pedidos não comissionados (45 deles concentrados em Periféricos e Jogos) para destravar a comissão de 14%.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Ação 1 -->
+                <div class="glass-card rounded-2xl p-6 flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0 font-bold text-lg">
+                        01
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Combos "Kit Gamer" (Cross-Selling)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            <strong>Problema:</strong> 24 de 26 vendas de <em>Periféricos</em> e 21 de 22 de <em>Jogos</em> ficaram abaixo de R$ 1.500,00.<br>
+                            <strong>Ação:</strong> Criar pacotes promocionais (Mouse + Teclado + Headset ou 4 Jogos Lançamento) a partir de <strong>R$ 1.550,00</strong>, permitindo que a equipe atinja o gatilho da comissão de 14%.
+                        </p>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            Impacto esperado: +30% no Ticket Médio de Periféricos
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Ação 2 -->
+                <div class="glass-card rounded-2xl p-6 flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 font-bold text-lg">
+                        02
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Campanha "Quase Lá" (R$ 1.350 a R$ 1.499)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            <strong>Problema:</strong> Diversos pedidos bateram na trave da meta (ex.: R$ 1.499,50 e R$ 1.499,40, perdendo R$ 209,93 de comissão por centavos).<br>
+                            <strong>Ação:</strong> Configurar alerta visual no PDV quando o carrinho atingir R$ 1.300,00 para o vendedor ofertar cabos, gift cards ou limpeza preventiva e cruzar os R$ 1.500,00.
+                        </p>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                            Impacto esperado: Conversão imediata de vendas limítrofes
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Ação 3 -->
+                <div class="glass-card rounded-2xl p-6 flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 font-bold text-lg">
+                        03
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Upgrade de Hardware no Checkout</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            <strong>Problema:</strong> 4 vendas de <em>Hardware</em> (com ticket na faixa de R$ 1.260 a R$ 1.499) ficaram sem comissão.<br>
+                            <strong>Ação:</strong> Treinar a equipe técnica para ofertar pastas térmicas de alta performance, coolers ou SSDs de entrada nesses pedidos para superar a barreira de R$ 1.500,00.
+                        </p>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                            Impacto esperado: 100% de eficiência em Hardware
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Ação 4 -->
+                <div class="glass-card rounded-2xl p-6 flex gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold text-lg">
+                        04
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-1">Governança de Dados & Validação na Origem</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            <strong>Problema:</strong> Retrabalho operacional causado por exportações legadas sem padronização de texto.<br>
+                            <strong>Ação:</strong> Implementar listas suspensas (Validação de Dados) no sistema da <strong>JogosLegais</strong> e auditar semanalmente o painel automático no Excel.
+                        </p>
+                        <span class="inline-block text-xs px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            Impacto esperado: Zero erros de digitação e auditoria ágil
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer com Controles de Navegação -->
+    <footer class="border-t border-slate-800/80 bg-[#0b0f19] py-4 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">
+                JogosLegais • Painel Executivo gerado via Consultoria Expressa de Dados & IA (Excel + Web)
+            </p>
+            <div class="flex items-center gap-3">
+                <button onclick="prevSlide()" id="btnPrev" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Anterior
+                </button>
+                <span id="slideCounter" class="text-xs font-semibold text-slate-400">Slide 1 de 4</span>
+                <button onclick="nextSlide()" id="btnNext" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition flex items-center gap-1">
+                    Próximo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Controle de Navegação dos 4 Slides
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let chartsInitialized = false;
+
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            currentSlide = index;
+
+            for (let i = 0; i < totalSlides; i++) {
+                const section = document.getElementById(`slide-${i}`);
+                if (i === currentSlide) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            }
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach((btn, idx) => {
+                if (idx === currentSlide) {
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            document.getElementById('slideCounter').innerText = `Slide ${currentSlide + 1} de ${totalSlides}`;
+            document.getElementById('btnPrev').disabled = currentSlide === 0;
+            document.getElementById('btnNext').innerHTML = currentSlide === totalSlides - 1 
+                ? 'Reiniciar <i data-lucide="rotate-ccw" class="w-4 h-4"></i>' 
+                : 'Próximo <i data-lucide="chevron-right" class="w-4 h-4"></i>';
+            lucide.createIcons();
+
+            if (!chartsInitialized && (currentSlide === 1 || currentSlide === 2)) {
+                initCharts();
+                chartsInitialized = true;
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            } else {
+                goToSlide(0);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Configuração dos Gráficos (Chart.js) com os dados EXATOS da Planilha JogosLegais.xlsx
+        function initCharts() {
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = 'Inter';
+
+            // 1. Gráfico de Rosca: Acima (47), Na Meta (4), Abaixo (49)
+            const ctxMeta = document.getElementById('metaChart').getContext('2d');
+            new Chart(ctxMeta, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Acima da Meta (47)', 'Na Meta (4)', 'Abaixo da Meta (49)'],
+                    datasets: [{
+                        data: [47, 4, 49],
+                        backgroundColor: ['#10b981', '#06b6d4', '#f43f5e'],
+                        borderColor: '#1e293b',
+                        borderWidth: 3,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '66%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { padding: 12, usePointStyle: true, font: { size: 11 } }
+                        }
+                    }
+                }
+            });
+
+            // 2. Gráfico de Barras: Faturamento Total por Categoria (R$)
+            const ctxRev = document.getElementById('revenueCategoryChart').getContext('2d');
+            new Chart(ctxRev, {
+                type: 'bar',
+                data: {
+                    labels: ['Consoles', 'Hardware', 'Periféricos', 'Jogos'],
+                    datasets: [{
+                        label: 'Faturamento (R$)',
+                        data: [94287.00, 71762.50, 30195.90, 27448.90],
+                        backgroundColor: ['#6366f1', '#06b6d4', '#f43f5e', '#f59e0b'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => ' R$ ' + ctx.parsed.y.toLocaleString('pt-BR', { minimumFractionDigits: 2 })
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: {
+                                callback: (val) => 'R$ ' + (val / 1000) + 'k'
+                            }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 3. Gráfico Agrupado: Status da Meta por Categoria (Acima, Na Meta, Abaixo)
+            const ctxCatMeta = document.getElementById('metaCategoryChart').getContext('2d');
+            new Chart(ctxCatMeta, {
+                type: 'bar',
+                data: {
+                    labels: ['Consoles (23)', 'Hardware (29)', 'Periféricos (26)', 'Jogos (22)'],
+                    datasets: [
+                        {
+                            label: 'Acima da Meta',
+                            data: [22, 23, 1, 1],
+                            backgroundColor: '#10b981',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Na Meta',
+                            data: [1, 2, 1, 0],
+                            backgroundColor: '#06b6d4',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Abaixo da Meta',
+                            data: [0, 4, 24, 21],
+                            backgroundColor: '#f43f5e',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 26,
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        document.getElementById('btnPrev').disabled = true;
+    </script>
+</body>
+</html>
